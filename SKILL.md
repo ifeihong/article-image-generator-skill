@@ -1,30 +1,31 @@
 ---
 name: article-image-generator
-description: AI-powered article illustration generator for Codex, Trae, and Claude Code. Creates illustrations with configurable aspect ratios (16:9, 9:16, 4:3, 3:4, 1:1, 21:9) and quantity (1-9 images). Features dual Character Anchor Modes (Brand Anchor with fixed character reference or Context Anchor with custom per-article character), 10 Visual Styles plus Hybrid Style experiments, multi-language annotation support (auto-detect or manual), Quick/Expert dual workflow modes, session history reuse, series character continuity, and illustration strategy reports. Generates creative, hand-drawn style illustrations for blog posts, reports, and social media content with consistent character branding and visual storytelling.
-keywords: AI image generator, article illustration, Codex skill, Trae skill, Claude Code skill, content creation, 16:9 illustration, 9:16 illustration, character consistency, visual style, GPT Image 2, blog illustration generator, WeChat article images, visual storytelling, content branding, aspect ratio configurable, multi-language, quick mode, expert mode, style mixing, series character
+description: 将文章内容转化为手绘风格配图的 AI 生成工具。支持 6 种画幅（16:9、9:16、4:3、3:4、1:1、21:9）和 1-9 张数量配置。三种角色锚定模式（品牌锚定固定 IP、情境锚定每篇文章定制角色、无角色纯概念画面），10 种视觉风格 + 混合风格实验，多语言标注自动识别（中/英/日/韩），快速/专家双工作流模式，会话历史复用，系列角色连续性，配图策略报告。为公众号、小红书、博客、研报等内容生成创意手绘风格配图。
+keywords: AI 配图生成, 文章插图, 公众号配图, 小红书配图, 内容创作, 手绘风格, 角色一致性, 视觉风格, GPT Image 2, 博客配图, 微信文章配图, 视觉叙事, 内容品牌, 画幅配置, 多语言, 快速模式, 专家模式, 风格混合, 系列角色
 ---
 
-# Article Image Generator
+# 文章配图生成器
 
-## Core Positioning
+## 核心定位
 
-Transform written content into compelling illustrations with configurable aspect ratios and quantity. Convert key judgments, workflows, structures, states, or metaphors from articles into clean, absurd, creative, readable — yet non-instructional — hand-drawn explanatory visuals.
+将文字内容转化为手绘风格配图，支持自定义画幅和数量。将文章中的核心判断、工作流、结构、状态或隐喻转化为干净、怪诞、有创意、可读性强 —— 但绝非说教式 —— 的手绘解释性视觉画面。
 
-Supports two Character Anchor Modes:
-- **Brand Anchor Mode**: Uses a user-provided character reference image. The same figure appears in every illustration, ideal for brand consistency and visual identity
-- **Context Anchor Mode**: Generates a bespoke character tailored to each article's theme. **All illustrations within one article use the same character**, maximizing content-native creativity and conceptual depth
+支持三种角色锚定模式：
+- **品牌锚定模式**：使用用户提供的角色参考图，所有配图使用同一形象，适合品牌一致性和视觉身份打造
+- **情境锚定模式**：根据文章主题定制专属角色，**同一文章内所有插图使用同一角色**，最大化内容原生创意和概念深度
+- **无角色模式**：画面中没有任何角色/IP，纯概念通过抽象元素、物体关系或场景氛围表达
 
-Configurable output:
-- **Aspect Ratio**: 16:9 (default), 9:16, 4:3, 3:4, 1:1, 21:9
-- **Quantity**: 1-9 images per article (smart recommendation based on content length)
-- **Language**: Auto-detect from article text, or manually select (Chinese / English / Japanese / Korean)
-- **Workflow Mode**: Quick Mode (1-step) or Expert Mode (full 10-step pipeline, Step 0-9)
-- **Style**: 10 base styles + Hybrid Style mixing experiments
+可配置输出：
+- **画幅**：16:9（默认）、9:16、4:3、3:4、1:1、21:9
+- **数量**：每篇文章 1-9 张配图（根据文章长度智能推荐）
+- **语言**：自动识别文章语言，或手动选择（中文 / 英文 / 日文 / 韩文）
+- **工作流**：快速模式（1 步完成）或专家模式（完整 10 步流程，Step 0-9）
+- **风格**：10 种基础风格 + 混合风格实验
 
-## Dual Workflow Modes
+## 双工作流模式
 
-### Quick Mode
-For users who want results fast. One-step invocation:
+### 快速模式
+适合追求效率的用户，一步到位：
 
 ```
 User: "Generate illustrations for this article"
@@ -32,118 +33,118 @@ User: "Generate illustrations for this article"
 → Generates images immediately
 ```
 
-**Quick Mode Auto-Detection**:
-- Language: Detect from article text (Chinese characters → zh, English → en, Hiragana/Katakana → ja, Hangul → ko)
-- Aspect Ratio: Default 16:9 (or detect from platform keywords like "小红书" → 9:16)
-- Quantity: Auto-recommend based on article length
-- Style: Base Sketch (default)
-- Mode: Context Anchor (default, unless reference image exists)
+**快速模式自动检测**：
+- 语言：从文章文本自动识别（中文 → zh，英文 → en，日文 → ja，韩文 → ko）
+- 画幅：默认 16:9（或从平台关键词检测，如"小红书" → 9:16）
+- 数量：根据文章长度智能推荐
+- 风格：基础素描（默认）
+- 模式：情境锚定（默认，除非存在参考图）
 
-**Quick Mode Override**: User can still specify any parameter inline:
-- "Generate with 9:16, Cyber-Neon style, 4 images" → Quick mode with overrides
+**快速模式覆盖**：用户仍可内联指定任何参数：
+- "Generate with 9:16, Cyber-Neon style, 4 images" → 快速模式带覆盖参数
 
-### Expert Mode
-Full 10-step pipeline (Step 0-9) with granular control. Activated when user says:
+### 专家模式
+完整 10 步流程（Step 0-9），精细控制。当用户说以下话语时激活：
 - "Expert mode" / "专业模式"
 - "I want full control" / "我要完整控制"
-- Or when user explicitly selects parameters one by one
-- **First-time users**: Automatically enters Guided Expert Mode (see below)
+- 或用户逐一显式选择参数
+- **首次用户**：自动进入引导式专家模式（见下文）
 
-### First-Time User Onboarding
-When `output/session-history.json` does NOT exist, the skill automatically enters **Guided Expert Mode** — a step-by-step walkthrough that explains each parameter before proceeding. See `references/onboarding-guide.md` for the complete guided flow.
+### 首次用户引导
+当 `output/session-history.json` 不存在时，Skill 自动进入**引导式专家模式** —— 逐步讲解每个参数后再继续。完整引导流程见 `references/onboarding-guide.md`。
 
-Skip commands:
-- "skip guide" / "跳过引导" → Enter normal Expert Mode
-- "don't show this again" / "不再显示" → Create history file, never show guide again
-- "quick mode" / "快速模式" → Enter Quick Mode immediately
+跳过命令：
+- "skip guide" / "跳过引导" → 进入正常专家模式
+- "don't show this again" / "不再显示" → 创建历史文件，不再显示引导
+- "quick mode" / "快速模式" → 立即进入快速模式
 
-## Dual Anchor System
+## 三种锚定模式
 
-### Mode Selection Rules
+### 模式选择规则
 
-| Trigger Condition | Mode Used |
+| 触发条件 | 使用模式 |
 |------------------|-----------|
-| User explicitly says "use my character" / "brand mode" / "fixed character" | Brand Anchor Mode |
-| Character reference image exists in `assets/ip-reference/` | Default to Brand Anchor Mode |
-| User says "context mode" / "custom character" / "free form" / "max creativity" | Context Anchor Mode |
-| User says "no character" / "pure concept" / "abstract only" / "no IP" / "无角色" / "纯画面" | No-Character Mode |
-| No reference image and user unspecified | Context Anchor Mode (default) |
-| User says "use my series character [name]" | Series Character Mode (see below) |
+| 用户明确说 "use my character" / "brand mode" / "fixed character" | 品牌锚定模式 |
+| `assets/ip-reference/` 中存在角色参考图 | 默认品牌锚定模式 |
+| 用户说 "context mode" / "custom character" / "free form" / "max creativity" | 情境锚定模式 |
+| 用户说 "no character" / "pure concept" / "abstract only" / "no IP" / "无角色" / "纯画面" | 无角色模式 |
+| 无参考图且用户未指定 | 情境锚定模式（默认） |
+| 用户说 "use my series character [name]" | 系列角色模式（见下文） |
 
-### Mode Switching Commands
-- "Switch to Brand Anchor mode" → Check `assets/ip-reference/` for reference image; switch if exists, prompt for upload if not
-- "Switch to Context Anchor mode" → Switch directly
-- "Switch to No-Character mode" / "Use pure concept mode" → Switch directly
-- "Use Brand Anchor this time, Context Anchor next time" → Execute as single-task override without changing default
-- "Use my [series name] character" → Load series character from `session-history.json`
+### 模式切换命令
+- "Switch to Brand Anchor mode" → 检查 `assets/ip-reference/` 是否有参考图；有则切换，无则提示上传
+- "Switch to Context Anchor mode" → 直接切换
+- "Switch to No-Character mode" / "Use pure concept mode" → 直接切换
+- "Use Brand Anchor this time, Context Anchor next time" → 单次任务覆盖，不改变默认设置
+- "Use my [series name] character" → 从 `session-history.json` 加载系列角色
 
-## Multi-Language Annotation Support
+## 多语言标注支持
 
-### Auto-Detection (Default)
-The skill automatically detects the article's language and generates annotations in the same language:
+### 自动识别（默认）
+Skill 自动检测文章语言，并以相同语言生成标注：
 
-| Detected Language | Annotation Language | Typography Style |
+| 检测语言 | 标注语言 | 排版风格 |
 |-------------------|---------------------|------------------|
-| Chinese (中文) | Simplified Chinese | Horizontal, 2-8 characters, handwritten |
-| English | English | Horizontal, 1-3 words, handwritten |
-| Japanese (日本語) | Japanese (Kanji/Hiragana) | Horizontal or vertical, brief phrases |
-| Korean (한국어) | Korean | Horizontal, short phrases |
+| 中文 | 简体中文 | 横排，2-8 字，手写体 |
+| 英文 | 英文 | 横排，1-3 词，手写体 |
+| 日文 | 日文（汉字/平假名） | 横排或竖排，简短词组 |
+| 韩文 | 韩文 | 横排，简短词组 |
 
-**Detection Method**: Analyze the article text. If >50% characters are Chinese → zh; >50% Hangul → ko; >50% Hiragana/Katakana → ja; otherwise → en.
+**检测方法**：分析文章文本。>50% 中文字符 → zh；>50% 韩文 → ko；>50% 日文假名 → ja；否则 → en。
 
-### Manual Selection
-User can override auto-detection:
+### 手动选择
+用户可覆盖自动识别：
 - "Generate with English annotations" / "用英文标注"
 - "Use Japanese labels" / "日本語のラベル"
 - "Labels in Korean" / "한국어 라벨"
 
-### Annotation Guidelines per Language
+### 各语言标注规范
 
-**Chinese**: Sparse red/orange/blue handwritten annotations. Max 5-8 instances, 2-8 characters each.
-**English**: Sparse handwritten labels. Max 5-8 instances, 1-3 words each. Use uppercase for emphasis sparingly.
-**Japanese**: 手書き風ラベル。最大5-8個、各2-6文字。漢字とひらがな混在可。
-**Korean**: 손글씨 스타일 라벨. 최대 5-8개, 각 2-6자. 받침 있는 글자는 명확하게.
+**中文**：稀疏红/橙/蓝色手写标注。最多 5-8 处，每处 2-8 字。
+**英文**：稀疏手写标签。最多 5-8 处，每处 1-3 词。大写强调需节制。
+**日文**：手書き風ラベル。最大5-8個、各2-6文字。漢字とひらがな混在可。
+**韩文**：손글씨 스타일 라벨. 최대 5-8개, 각 2-6자. 받침 있는 글자는 명확하게.
 
-## Reference Documents
+## 参考文档
 
-Read on-demand based on task requirements; do not load everything at once:
+按需读取，不要一次性加载全部：
 
-### Universal References (both modes)
-- `references/visual-genome/base-genome.md`: Visual DNA, aspect ratio specifications, color discipline, typography, prohibitions
-- `references/visual-genome/dialect-atlas.md`: 10 Visual Style definitions and prompt-injection templates
-- `references/concept-forge/heterogeneous-synthesis.md`: Cross-domain synthesis matrix for character design
-- `references/concept-forge/cognitive-displacement.md`: Four types of deliberate misalignment for creative visuals
-- `references/narrative-structures.md`: 8 narrative composition patterns
-- `references/generation-protocols.md`: Generation prompt templates for both modes, all styles, and all aspect ratios
-- `references/quality-gates.md`: Post-generation quality checklist and iteration methods
-- `references/session-history.md`: Session history format, reuse commands, user defaults
-- `references/illustration-strategy-report.md`: Strategy report structure and cognitive analysis framework
-- `references/series-character-continuity.md`: Series character save/reuse workflow
-- `references/onboarding-guide.md`: First-time user guided walkthrough
-- `references/error-handling.md`: Error scenarios and recovery strategies
-- `references/platform-detection.md`: Platform keyword detection rules for Quick Mode auto-ratio
+### 通用参考文档（所有模式）
+- `references/visual-genome/base-genome.md`：视觉 DNA、画幅规范、色彩纪律、排版、禁止事项
+- `references/visual-genome/dialect-atlas.md`：10 种视觉风格定义和提示词注入模板
+- `references/concept-forge/heterogeneous-synthesis.md`：角色设计的跨领域合成矩阵
+- `references/concept-forge/cognitive-displacement.md`：创意视觉的四种故意错位类型
+- `references/narrative-structures.md`：8 种叙事构图模式
+- `references/generation-protocols.md`：两种模式、所有风格、所有画幅的生成提示词模板
+- `references/quality-gates.md`：生成后质量检查清单和迭代方法
+- `references/session-history.md`：会话历史格式、复用命令、用户默认设置
+- `references/illustration-strategy-report.md`：策略报告结构和认知分析框架
+- `references/series-character-continuity.md`：系列角色保存/复用工作流
+- `references/onboarding-guide.md`：首次用户引导式教程
+- `references/error-handling.md`：错误场景和恢复策略
+- `references/platform-detection.md`：快速模式自动画幅的平台关键词检测规则
 
-### Mode-Specific References
-- **Brand Anchor Mode**: `references/character-anchors/brand-anchor.md` — Character locking specification, reference image usage rules, character description template
-- **Context Anchor Mode**: `references/character-anchors/context-anchor.md` — Character generation rules, type library, design methodologies, mandatory user confirmation workflow
-- **No-Character Mode**: `references/character-anchors/no-character.md` — Pure concept generation without any character/IP, three visual directions (abstract metaphor / object narrative / scene atmosphere), concept expression methods
+### 模式专用参考文档
+- **品牌锚定模式**：`references/character-anchors/brand-anchor.md` — 角色锁定规范、参考图使用规则、角色描述模板
+- **情境锚定模式**：`references/character-anchors/context-anchor.md` — 角色生成规则、类型库、设计方法论、强制用户确认工作流
+- **无角色模式**：`references/character-anchors/no-character.md` — 无角色/IP 的纯概念生成、三种视觉方向（抽象隐喻/物体叙事/场景氛围）、概念表达方法
 
-## Workflow
+## 工作流
 
-### Step 0: Workflow Mode Selection (Optional)
-If user does not specify mode, default to Quick Mode for speed.
-If user says "expert mode" / "full control", switch to Expert Mode.
+### Step 0: 工作流模式选择（可选）
+用户未指定模式时，默认快速模式以加快速度。
+用户说 "expert mode" / "full control" 时，切换到专家模式。
 
-### Step 1: Mode Confirmation
-Determine which mode to use:
-- Check if image files exist in `assets/ip-reference/`
-- Check if user requests a series character (`session-history.json`)
-- Check if user requests No-Character mode ("no character" / "pure concept" / "无角色")
-- Ask user preference if not explicitly stated
-- Read the corresponding mode reference document after confirmation
+### Step 1: 模式确认
+确定使用哪种模式：
+- 检查 `assets/ip-reference/` 是否有图片文件
+- 检查用户是否请求系列角色（`session-history.json`）
+- 检查用户是否请求无角色模式（"no character" / "pure concept" / "无角色"）
+- 用户未明确说明时，询问用户偏好
+- 确认后读取对应模式参考文档
 
-### Step 2: Language Selection (Expert Mode) / Auto-Detect (Quick Mode)
-**Expert Mode**: Present language options:
+### Step 2: 语言选择（专家模式）/ 自动检测（快速模式）
+**专家模式**：展示语言选项：
 ```
 Please select annotation language (or press Enter for auto-detect):
 [1] Auto-detect (default) — Detect from article text
@@ -153,12 +154,12 @@ Please select annotation language (or press Enter for auto-detect):
 [5] Korean (한국어)
 ```
 
-**Quick Mode**: Auto-detect and proceed silently.
+**快速模式**：自动检测并静默继续。
 
-### Step 3: Aspect Ratio Selection
-**Before digesting content, the user MUST select an aspect ratio.**
+### Step 3: 画幅选择
+**在消化内容之前，用户必须选择画幅。**
 
-Present the aspect ratio menu with smart recommendation:
+展示画幅菜单并附带智能推荐：
 ```
 Please select an aspect ratio (enter number or ratio, press Enter for recommendation):
 
@@ -175,21 +176,21 @@ Available ratios:
 Reply with a number (e.g., "2") or ratio (e.g., "9:16"). Press Enter for recommended value.
 ```
 
-- Confirm user selection
-- Lock the aspect ratio for all images in this article (cannot be changed mid-task)
-- User says "default" / "standard" / "no preference" → Use [1] 16:9
+- 确认用户选择
+- 锁定画幅用于该文章所有图片（任务中不可更改）
+- 用户说 "default" / "standard" / "no preference" → 使用 [1] 16:9
 
-**Smart Recommendation Logic**:
-- Detected WeChat Official Account / blog / report content → Recommend 16:9
-- Detected Xiaohongshu / Douyin / short video content → Recommend 9:16 or 3:4
-- Detected PPT / courseware / presentation content → Recommend 4:3
-- Detected social media / avatar content → Recommend 1:1
-- No specific platform detected → Recommend 16:9 (default)
+**智能推荐逻辑**：
+- 检测到公众号/博客/研报内容 → 推荐 16:9
+- 检测到小红书/抖音/短视频内容 → 推荐 9:16 或 3:4
+- 检测到 PPT/课件/演示内容 → 推荐 4:3
+- 检测到社交媒体/头像内容 → 推荐 1:1
+- 未检测到特定平台 → 推荐 16:9（默认）
 
-### Step 4: Quantity Confirmation
-**Before digesting content, confirm the number of illustrations.**
+### Step 4: 数量确认
+**在消化内容之前，确认配图数量。**
 
-Present quantity recommendation:
+展示数量推荐：
 ```
 Please enter the number of illustrations (1-9, press Enter for recommendation):
 
@@ -203,16 +204,16 @@ Range: 1-9 images
 Reply with a number. Press Enter for recommended value.
 ```
 
-- Confirm user selection
-- Default: 4-6 images for medium-length articles
-- Short articles: 1-3 images
-- Long articles: 7-9 images
-- User says "default" / "standard" / "no preference" → Use recommended value
+- 确认用户选择
+- 默认：中等长度文章 4-6 张
+- 短文章：1-3 张
+- 长文章：7-9 张
+- 用户说 "default" / "standard" / "no preference" → 使用推荐值
 
-### Step 5: Style Selection
-**Before digesting content, the user MUST select a Visual Style.**
+### Step 5: 风格选择
+**在消化内容之前，用户必须选择视觉风格。**
 
-Present the style menu:
+展示风格菜单：
 ```
 Please select a Visual Style (enter number or style name):
 
@@ -232,15 +233,15 @@ Please select a Visual Style (enter number or style name):
 Reply with a number (e.g., "3") or style name.
 ```
 
-- Confirm user selection
-- **Lock the selected style for ALL images in this article** (same as aspect ratio locking)
-- Inject corresponding style declaration into ALL subsequent prompts
-- **Critical for No-Character Mode**: Style is the ONLY visual consistency mechanism — without a locked style, images will look like random stock photos
-- User says "default" / "base" / "no preference" → Use [0] Base Sketch
+- 确认用户选择
+- **锁定所选风格用于该文章所有图片**（与画幅锁定相同）
+- 将对应风格声明注入所有后续提示词
+- **无角色模式关键提醒**：风格是唯一的视觉一致性机制 —— 不锁定风格，图片会变成随机 stock photo
+- 用户说 "default" / "base" / "no preference" → 使用 [0] Base Sketch
 
-**Style Preview**: Preview images for each style are available in `assets/style-previews/`. When the user asks "show me the styles" / "看看风格效果", display or describe the preview images to help them choose.
+**风格预览**：每种风格的预览图位于 `assets/style-previews/`。用户说 "show me the styles" / "看看风格效果" 时，展示或描述预览图帮助选择。
 
-**Hybrid Style Mixing (Optional within Step 5)**
+**混合风格（Step 5 内可选）**
 If user selects [H] Hybrid Mode:
 ```
 Hybrid Style Mode — Select two styles to mix:
@@ -257,7 +258,7 @@ Mix examples:
 - Retro-Tech [1] + Organic Warmth [2] = "Bio-mechanical vintage" — old machinery with plant overgrowth
 ```
 
-**Hybrid Style Prompt Injection**:
+**混合风格提示词注入**：
 ```text
 Style: Hybrid — {Primary Style} dominant + {Secondary Style} accent
 {Primary style injection at 60-70% strength}
@@ -265,46 +266,46 @@ Style: Hybrid — {Primary Style} dominant + {Secondary Style} accent
 Fusion principle: {describe how the two styles interact}
 ```
 
-### Step 6: Content Digestion
-Read the user's article text, links, Markdown, Notion, or screenshots. Extract:
-- What is the core argument?
-- Which paragraphs carry cognitive turning points?
-- Which content benefits from visual explanation?
-- Which sections are text-only and do not need images?
+### Step 6: 内容消化
+阅读用户的文章文本、链接、Markdown、Notion 或截图。提取：
+- 核心论点是什么？
+- 哪些段落承载认知转折点？
+- 哪些内容适合用视觉解释？
+- 哪些段落是纯文字、不需要配图？
 
-Do not distribute images evenly. Prioritize "cognitive anchors": core judgments, breakpoints, closed loops, divergences, before/after contrasts, continuation paths, character state changes.
+不要均匀分配图片。优先"认知锚点"：核心判断、断点、闭环、分歧、前后对比、延续路径、角色状态变化。
 
-**Illustration Strategy Report (Optional within Step 6)**
-If user says "show strategy first" / "先出策略":
-- Output strategy report using `references/illustration-strategy-report.md`
-- Include: content analysis, visual anchor points, cognitive load map, character strategy, style justification, quantity rationale
-- Wait for user approval before proceeding to Visual Script
+**配图策略报告（Step 6 内可选）**
+用户说 "show strategy first" / "先出策略" 时：
+- 使用 `references/illustration-strategy-report.md` 输出策略报告
+- 包含：内容分析、视觉锚点、认知负荷地图、角色策略、风格论证、数量依据
+- 等待用户确认后再继续视觉脚本
 
-### Step 7: Visual Script (Shot List)
-If the user says "analyze illustration strategy" / "analyze" / "show me the plan", output a Visual Script first. For each image, specify:
-- Placement: after which paragraph
-- Theme: what the image is about
-- Core idea: what concept it communicates
-- Narrative structure type
-- Character action (Brand Anchor) / Character design direction (Context Anchor)
-- Suggested elements
-- Suggested annotation keywords (in selected language)
+### Step 7: 视觉脚本（分镜表）
+用户说 "analyze illustration strategy" / "analyze" / "show me the plan" 时，先输出视觉脚本。每张图需说明：
+- 位置：放在哪个段落之后
+- 主题：画面讲什么
+- 核心概念：传达什么概念
+- 叙事结构类型
+- 角色动作（品牌锚定）/ 角色设计方向（情境锚定）
+- 建议元素
+- 建议标注关键词（使用选定语言）
 
-Quantity must match the user-confirmed number from Step 4.
+数量必须与 Step 4 用户确认的数量一致。
 
-**Context Anchor Mode Additional Step:**
-Before outputting the Visual Script, **MUST confirm character design direction with the user**:
-1. Based on article theme, provide 2-3 character concepts (each including: character name, visual description, personality traits, thematic connection logic)
-2. Explain the generation method for each concept (Direct Translation / Heterogeneous Synthesis / Cognitive Displacement / Random Trigger)
-3. Wait for user selection or modification suggestions
-4. After user confirmation, output the Visual Script and begin generation
+**情境锚定模式额外步骤**：
+输出视觉脚本之前，**必须与用户确认角色设计方向**：
+1. 基于文章主题，提供 2-3 个角色概念（每个包含：角色名称、视觉描述、性格特征、主题关联逻辑）
+2. 解释每个概念的生成方法（直译法 / 异质合成法 / 认知错位法 / 随机触发法）
+3. 等待用户选择或修改建议
+4. 用户确认后，输出视觉脚本并开始生成
 
-**Prohibited**: Generating characters and images without user confirmation
+**禁止**：未经用户确认直接生成角色和图片
 
-### Step 8: Single Image Generation
-If the user explicitly requests "generate," do not stop for confirmation; generate each image individually.
+### Step 8: 逐张生成
+用户明确要求 "generate" 时，不要中途确认；逐张生成每张图片。
 
-**Brand Anchor Mode Generation Parameters:**
+**品牌锚定模式生成参数**：
 ```
 - Prompt: Must include complete character description (from brand-anchor.md)
 - Reference image: Pass character image from assets/ip-reference/
@@ -315,7 +316,7 @@ If the user explicitly requests "generate," do not stop for confirmation; genera
 - Language: Use selected annotation language
 ```
 
-**Context Anchor Mode Generation Parameters:**
+**情境锚定模式生成参数**：
 ```
 - Prompt: Include character description customized for the theme (same character description for all images in one article)
 - No reference image: Pure text-driven
@@ -327,56 +328,56 @@ If the user explicitly requests "generate," do not stop for confirmation; genera
 - Language: Use selected annotation language
 ```
 
-Every image prompt must include:
-- Aspect ratio declaration (from base-genome.md)
-- Style declaration (from dialect-atlas.md, or hybrid declaration)
-- Language declaration for annotations
-- Black hand-drawn lines (Base Sketch) or corresponding style line definition
-- Sparse handwritten annotations in selected language (adjusted per style)
-- Generous negative space (adjusted per style and aspect ratio)
-- Character as the core action subject
-- Prohibition: PPT, commercial illustration, childish/cute, complex architecture, top-left corner type titles
+每张图的提示词必须包含：
+- 画幅声明（来自 base-genome.md）
+- 风格声明（来自 dialect-atlas.md，或混合声明）
+- 标注语言声明
+- 黑色手绘线条（基础素描）或对应风格的线条定义
+- 稀疏手写标注（使用选定语言，按风格调整）
+- 充足留白（按风格和画幅调整）
+- 角色作为核心动作主体
+- 禁止：PPT、商业插图、可爱/幼稚、复杂建筑、左上角标题
 
-### Step 9: Quality Gates & Save
-After generation, check against `references/quality-gates.md`. Common issues:
-- Aspect ratio consistency: All images use the same ratio as selected in Step 3
-- Character is merely decorative (not performing core action)
-- Image too crowded
-- Too much like a flowchart/PPT
-- Too much text or severe typos (in selected language)
-- Top-left corner type title appears
-- Style too cute, childish, or rigid
-- Background not clean white (for Base Sketch)
-- **Brand Anchor Mode extra check**: Does character match reference image? Do signature features appear?
-- **Language check**: Are annotations in the correct language? Are they readable?
+### Step 9: 质量检查与保存
+生成后对照 `references/quality-gates.md` 检查。常见问题：
+- 画幅一致性：所有图片使用 Step 3 选定的相同画幅
+- 角色仅为装饰（未执行核心动作）
+- 画面太拥挤
+- 太像流程图/PPT
+- 文字过多或严重错别字（使用选定语言）
+- 出现左上角标题
+- 风格太可爱、幼稚或生硬
+- 背景不是纯白（基础素描风格）
+- **品牌锚定模式额外检查**：角色是否与参考图匹配？标志性特征是否出现？
+- **语言检查**：标注是否在正确语言？是否可读？
 
-Save final images to:
+保存最终图片到：
 ```text
 output/<article-slug>/
 ```
-Name sequentially:
+顺序命名：
 ```text
 01-topic-name.png
 02-topic-name.png
 ```
 
-**Auto-Save to History**: After successful generation, append session to `output/session-history.json` with all parameters.
+**自动保存到历史**：成功生成后，将本次会话追加到 `output/session-history.json`，包含所有参数。
 
-**Series Character Prompt**: If user says "save this character for series" → Save to `session-history.json` → `series_characters` (see `references/series-character-continuity.md`)
+**系列角色提示**：用户说 "save this character for series" → 保存到 `session-history.json` → `series_characters`（见 `references/series-character-continuity.md`）
 
-## Session History & Reuse Commands
+## 会话历史与复用命令
 
-| User Says | Action |
+| 用户说 | 操作 |
 |-----------|--------|
-| "Use the same settings as last time" / "和上次一样" | Load last session parameters |
-| "Use my default settings" / "用默认设置" | Load `user_defaults` |
-| "Save this as my default" / "保存为默认" | Save current params to `user_defaults` |
-| "Show my history" / "查看历史" | List last 10 sessions with IDs |
-| "Reuse session 3" / "复用第3次" | Load session by index |
-| "Save this character for the series" / "保存系列角色" | Save to `series_characters` |
-| "Use my [series] character" / "用系列角色" | Load series character |
+| "Use the same settings as last time" / "和上次一样" | 加载上次会话参数 |
+| "Use my default settings" / "用默认设置" | 加载 `user_defaults` |
+| "Save this as my default" / "保存为默认" | 将当前参数保存到 `user_defaults` |
+| "Show my history" / "查看历史" | 列出最近 10 条会话及 ID |
+| "Reuse session 3" / "复用第3次" | 按索引加载会话 |
+| "Save this character for the series" / "保存系列角色" | 保存到 `series_characters` |
+| "Use my [series] character" / "用系列角色" | 加载系列角色 |
 
-## Output Style
-Before generation: Visual Script should be short and precise.
-After generation: Report number of images generated, each image's purpose, save path, aspect ratio used, annotation language, which images are most stable / optional.
-Do not write lengthy style theory explanations; let the images speak for themselves.
+## 输出风格
+生成前：视觉脚本应简短精准。
+生成后：报告生成图片数量、每张图的用途、保存路径、使用画幅、标注语言、哪些图最稳定/可选。
+不要写冗长的风格理论解释；让图片自己说话。
