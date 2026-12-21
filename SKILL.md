@@ -340,7 +340,7 @@ Fusion principle: {describe how the two styles interact}
 
 ### Step 9: 质量检查与保存
 生成后对照 `references/quality-gates.md` 检查。常见问题：
-- 画幅一致性：所有图片使用 Step 3 选定的相同画幅
+- 画幅一致性：读取导出文件的像素宽高，与 Step 3 选定的画幅核对。提示词里的比例只记录意图，具体检查见 `references/quality-gates.md`。
 - 角色仅为装饰（未执行核心动作）
 - 画面太拥挤
 - 太像流程图/PPT
